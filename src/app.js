@@ -1,6 +1,9 @@
 import express from "express";
 import cors from "cors";
 
+import pharmacyRoutes from "./routes/pharmacy.routes.js";
+import medicineRoutes from "./routes/medicine.routes.js";
+
 const app = express();
 
 app.use(
@@ -17,5 +20,8 @@ app.get("/api/health", (req, res) => {
     message: "Doctors Vedika Pharmacy API is running",
   });
 });
+
+app.use("/api/pharmacy", pharmacyRoutes);
+app.use("/api/medicines", medicineRoutes);
 
 export default app;
